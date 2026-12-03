@@ -38,4 +38,4 @@ Vercel serves the frontend only. The database and sign-in are handled by the per
 - A personal bookings list with booking cancellation.
 - [`PROMPTS.md`](PROMPTS.md), the AI-assistance notes requested by the challenge.
 
-This app has not been connected to a Supabase project, GitHub repository, or live deployment from this workspace. Add your own project URL/key, run the SQL, and publish the folder before sharing it as a working submission.
+Before sharing this as a working submission, connect a Supabase project, run the database setup, add the project's URL and public key, and deploy the site on Vercel. Keep the GitHub repository private until the challenge deadline, then make it public as required by the challenge.
