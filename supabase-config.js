@@ -1,6 +1,6 @@
-// Safe to publish: use your Supabase project's public anon/publishable key here.
+// Safe to publish: use the project's public publishable key here.
 // Never put a service_role key or database password in browser code.
 window.FAIRSEAT_CONFIG = {
-  url: "https://YOUR_PROJECT.supabase.co",
-  anonKey: "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY"
+  url: "https://nsjuvqnifqffgasgdahp.supabase.co",
+  anonKey: "sb_publishable_jSk5Mwo0XnUY4b76OWALiA__DSwPVel"
 };
