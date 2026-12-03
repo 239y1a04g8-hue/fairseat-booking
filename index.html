@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <meta name="description" content="FairSeat keeps event bookings fair, clear, and available in real time.">
+  <title>FairSeat — Book a seat, fairly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="overrides.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="FairSeat home"><span class="brand-mark">f<span>.</span></span><span>fairseat</span></a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#events">Discover</a><a href="#my-bookings" data-auth-link>My bookings</a><a href="#organize" data-auth-link>Host an event</a>
+    </nav>
+    <div class="account-area"><span id="user-label" class="user-label"></span><button id="auth-open" class="button button-outline button-small">Sign in</button><button id="sign-out" class="button button-outline button-small hidden">Sign out</button></div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy"><div class="eyebrow"><span class="pulse"></span> SEATS THAT STAY FAIR</div><h1>Good plans.<br><span>Guaranteed seats.</span></h1><p>Find your next thing, reserve your place, and know exactly where you stand. No double booking. No guesswork.</p><div class="hero-actions"><a href="#events" class="button button-primary">Explore events <span>↗</span></a><a href="#how-it-works" class="text-link">How it works <span>↓</span></a></div><div class="hero-trust"><div class="avatar-stack"><span>A</span><span>M</span><span>J</span><span>+</span></div><span>Made for people who show up.</span></div></div>
+      <div class="hero-visual" aria-label="Illustration of an event ticket"><div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div><div class="ticket"><div class="ticket-top"><span class="ticket-label">YOUR NEXT PLAN</span><span class="ticket-dot">●</span></div><div class="ticket-symbol">✳</div><div class="ticket-name">Make room<br>for good things.</div><div class="ticket-rule"></div><div class="ticket-bottom"><div><small>THE FEELING</small><strong>Already in</strong></div><div class="barcode">▌▌▌▏▌▏▌▌▏▌▌</div></div></div><div class="floating-note note-top"><span class="note-check">✓</span><span>Seat saved<br><strong>just for you</strong></span></div><div class="floating-note note-bottom"><span class="note-flower">✿</span><span>There’s room<br><strong>for everyone.</strong></span></div><div class="visual-spark spark-one">✳</div><div class="visual-spark spark-two">·</div></div>
+      <div class="hero-caption"><span>01 / A BETTER WAY TO BOOK</span><span>GOOD THINGS ARE HAPPENING ↓</span></div>
+    </section>
+
+    <section id="events" class="section event-section">
+      <div class="section-head"><div><div class="eyebrow eyebrow-muted">THE GOOD STUFF</div><h2>Find your <em>people.</em></h2><p class="section-intro">Small rooms, big energy. The spots worth getting out for.</p></div><button id="refresh-events" class="refresh-button" aria-label="Refresh events">↻</button></div>
+      <div id="notice" class="notice hidden" role="status"></div>
+      <div id="events-grid" class="events-grid"><div class="loading-card">Connecting to your event space…</div></div>
+      <div id="events-empty" class="empty-state hidden"><span>✳</span><h3>A little quiet, for now.</h3><p>Check back soon or host the first event.</p></div>
+    </section>
+
+    <section id="how-it-works" class="how-section"><div class="how-title"><div class="eyebrow eyebrow-muted">NO SURPRISES</div><h2>Good plans,<br><em>made simple.</em></h2></div><div class="steps"><article><span class="step-number">01</span><div class="step-icon">⌕</div><h3>Find your thing</h3><p>Browse thoughtful events and see how many seats are actually available.</p></article><article><span class="step-number">02</span><div class="step-icon">◷</div><h3>Hold your seat</h3><p>Get a two-minute hold while you make up your mind. We’ll show you the countdown.</p></article><article><span class="step-number">03</span><div class="step-icon">↗</div><h3>Make it yours</h3><p>Confirm your booking. Your place is saved, and you’re all set.</p></article></div><div class="how-footnote">Fair by design. Every seat accounted for.</div></section>
+
+    <section id="my-bookings" class="bookings-section hidden"><div class="section-head"><div><div class="eyebrow eyebrow-muted">YOUR PLANS</div><h2>Coming <em>up.</em></h2></div><button id="refresh-bookings" class="refresh-button" aria-label="Refresh bookings">↻</button></div><div id="bookings-list" class="bookings-list"></div></section>
+
+    <section id="organize" class="organize-section hidden"><div class="organize-copy"><div class="eyebrow">PASS IT ON</div><h2>Got a good<br>thing planned?</h2><p>Make a little room. We’ll take care of the seats.</p></div><form id="create-event-form" class="event-form"><label>Event name<input name="name" maxlength="100" placeholder="e.g. Sunday ceramics club" required></label><div class="form-row"><label>When<input name="starts_at" type="datetime-local" required></label><label>How many seats?<input name="capacity" type="number" min="1" max="10000" placeholder="24" required></label></div><label>A little about it<textarea name="description" rows="3" maxlength="500" placeholder="The details people need to know…"></textarea></label><button class="button button-dark" type="submit">Create event <span>↗</span></button></form></section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#home"><span class="brand-mark">f<span>.</span></span><span>fairseat</span></a><span>Make room for good things.</span><span class="footer-right">A little more human, a little less hassle. <span>✳</span></span></footer>
+
+  <dialog id="auth-dialog" class="auth-dialog"><button class="dialog-close" id="auth-close" aria-label="Close">×</button><div class="eyebrow eyebrow-muted">WELCOME IN</div><h2 id="auth-title">Good to see you.</h2><p id="auth-subtitle">Sign in or create an account to save a seat.</p><form id="auth-form"><label>Email<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label><label>Password<input name="password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters" required></label><div id="auth-error" class="form-error" role="alert"></div><button id="auth-submit" class="button button-dark full-width" type="submit">Sign in</button></form><button id="auth-toggle" class="auth-toggle">New here? Create an account</button></dialog>
+  <dialog id="hold-dialog" class="hold-dialog"><button class="dialog-close" id="hold-close" aria-label="Close">×</button><div class="eyebrow eyebrow-muted">A MOMENT, JUST FOR YOU</div><h2 id="hold-title">Your seat is held.</h2><p id="hold-copy"></p><div class="countdown-wrap"><span>TIME LEFT</span><strong id="hold-countdown">02:00</strong></div><div id="hold-error" class="form-error" role="alert"></div><button id="confirm-hold" class="button button-dark full-width">Confirm my booking <span>↗</span></button><button id="cancel-hold" class="text-button">Let this seat go</button></dialog>
+
+  <template id="event-card-template"><article class="event-card"><div class="card-art"><span class="card-kind"></span><span class="card-illustration">✳</span><span class="card-edition">A GOOD<br>EVENING</span></div><div class="card-body"><div class="card-meta"><span class="event-date"></span><span class="availability"><i></i><span></span></span></div><h3 class="event-name"></h3><p class="event-description"></p><div class="card-footer"><span class="event-capacity"></span><label class="seat-label">Seats <input class="seat-count" type="number" min="1" value="1" aria-label="Number of seats"></label><button class="button button-card">Hold ↗</button></div></div></article></template>
+</body>
+</html>

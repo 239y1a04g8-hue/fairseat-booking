@@ -1,0 +1,4 @@
+.card-footer{gap:7px}
+.seat-label{display:flex;align-items:center;gap:4px;font:8px var(--mono);color:#77796f}
+.seat-count{width:37px;height:27px;padding:3px;border:1px solid #dedfd5;background:#fffefa;font:10px var(--mono);color:var(--ink)}
+.button-card{white-space:nowrap}
